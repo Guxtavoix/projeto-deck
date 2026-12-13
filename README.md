@@ -4,7 +4,9 @@ Display de mesa com **ESP32-S3** e tela touch de 3,5": relógio, clima, status d
 
 O projeto começou reaproveitando as baterias de pods descartáveis (células 17350) e virou uma estação de controle pra mesa do escritório.
 
-> 📸 _Coloque aqui o render ou uma foto do projeto: `docs/render.png`_
+![Projeto Deck: display de mesa com tela, teclas mecânicas e knob](docs/render.png)
+
+<sub>Render conceitual do projeto finalizado.</sub>
 
 ---
 
