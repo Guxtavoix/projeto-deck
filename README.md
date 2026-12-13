@@ -106,9 +106,8 @@ python agent.py
 | ESP32-S3 3.5" touch (N16R8, 320×480) | Placa principal: tela, Wi-Fi, carregador de bateria |
 | 3× bateria 17350 (de pods reaproveitados) | ~2550 mAh em paralelo, com proteção DW01 |
 | 6× switch mecânico + soquetes hot-swap | Teclas de atalho |
-| MCP23017 | Expansor I2C para as teclas, o knob e a rodinha |
+| MCP23017 | Expansor I2C para as teclas, o knob e os botões laterais |
 | Encoder + knob (de um rádio de carro reaproveitado) | Volume e mute |
-| Rodinha de scroll com clique (de um mouse reaproveitado) | Navegação entre telas |
 | Microswitches (de mouses reaproveitados) | Botões laterais: mute do mic, modo, reset |
 
 ### ♻️ Peças reaproveitadas
@@ -116,7 +115,7 @@ python agent.py
 Boa parte do hardware veio de eletrônicos que iam pro lixo:
 - **Pods descartáveis**: as baterias 17350
 - **Rádio de carro**: o encoder e o knob de volume
-- **Mouses**: a rodinha de scroll e os microswitches
+- **Mouses**: os microswitches das teclas e dos botões laterais
 
 ---
 
