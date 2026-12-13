@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+build/
+dist/
+*.spec
+
+# PlatformIO / Arduino
+.pio/
+.vscode/
+*.bin
+*.elf
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Segredos (senha do Wi-Fi etc.)
+secrets.h

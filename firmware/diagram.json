@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "author": "Gustavo Cardoso",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": -0.18,
+      "left": -91.43,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ili9341",
+      "id": "lcd",
+      "top": -369.5,
+      "left": 270,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "k1",
+      "top": -310.6,
+      "left": 529.6,
+      "attrs": {
+        "color": "red",
+        "key": "1",
+        "label": "Mute"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "k2",
+      "top": -310.6,
+      "left": 629.6,
+      "attrs": {
+        "color": "green",
+        "key": "2",
+        "label": "Play"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "k3",
+      "top": -310.6,
+      "left": 729.6,
+      "attrs": {
+        "color": "blue",
+        "key": "3",
+        "label": "Prox"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "k4",
+      "top": -230.6,
+      "left": 529.6,
+      "attrs": {
+        "color": "yellow",
+        "key": "4",
+        "label": "Pasta"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "k5",
+      "top": -230.6,
+      "left": 629.6,
+      "attrs": {
+        "color": "white",
+        "key": "5",
+        "label": "Print"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "k6",
+      "top": -230.6,
+      "left": 729.6,
+      "attrs": {
+        "color": "black",
+        "key": "6",
+        "label": "Lock"
+      }
+    },
+    {
+      "type": "wokwi-ky-040",
+      "id": "enc",
+      "top": -161.5,
+      "left": 546.4,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb",
+      "top": -120.8,
+      "left": 337.1,
+      "attrs": {
+        "common": "cathode"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "lcd:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "h-422.4",
+        "v480"
+      ]
+    ],
+    [
+      "lcd:CS",
+      "esp:10",
+      "orange",
+      [
+        "h-403.2",
+        "v412.8"
+      ]
+    ],
+    [
+      "lcd:RST",
+      "esp:8",
+      "white",
+      [
+        "h-316.8",
+        "v364.8"
+      ]
+    ],
+    [
+      "lcd:D/C",
+      "esp:9",
+      "purple",
+      [
+        "h-326.4",
+        "v384"
+      ]
+    ],
+    [
+      "lcd:MOSI",
+      "esp:11",
+      "blue",
+      [
+        "h-336",
+        "v393.59"
+      ]
+    ],
+    [
+      "lcd:SCK",
+      "esp:12",
+      "green",
+      [
+        "h-412.8",
+        "v393.59"
+      ]
+    ],
+    [
+      "lcd:MISO",
+      "esp:13",
+      "gray",
+      [
+        "h-345.6",
+        "v383.99"
+      ]
+    ],
+    [
+      "lcd:LED",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "k1:1.l",
+      "esp:4",
+      "green",
+      [
+        "v-86.4",
+        "h-664",
+        "v441.6"
+      ]
+    ],
+    [
+      "k1:2.l",
+      "esp:GND.1",
+      "black",
+      [
+        "v-76.6",
+        "h-731.2",
+        "v585.6"
+      ]
+    ],
+    [
+      "k2:1.l",
+      "esp:5",
+      "green",
+      [
+        "v-96",
+        "h-773.6",
+        "v460.8"
+      ]
+    ],
+    [
+      "k2:2.l",
+      "esp:GND.1",
+      "black",
+      [
+        "v-86.2",
+        "h-831.2",
+        "v595.2"
+      ]
+    ],
+    [
+      "k3:1.l",
+      "esp:6",
+      "green",
+      [
+        "v-105.6",
+        "h-883.2",
+        "v480"
+      ]
+    ],
+    [
+      "k3:2.l",
+      "esp:GND.1",
+      "black",
+      [
+        "v-95.8",
+        "h-931.2",
+        "v604.8"
+      ]
+    ],
+    [
+      "k4:1.l",
+      "esp:7",
+      "green",
+      [
+        "v-214.4",
+        "h-692.8",
+        "v518.4"
+      ]
+    ],
+    [
+      "k4:2.l",
+      "esp:GND.1",
+      "black",
+      [
+        "v-127.8",
+        "h-731.2",
+        "v556.8"
+      ]
+    ],
+    [
+      "k5:1.l",
+      "esp:15",
+      "green",
+      [
+        "v-204.8",
+        "h-792",
+        "v508.8"
+      ]
+    ],
+    [
+      "k5:2.l",
+      "esp:GND.1",
+      "black",
+      [
+        "v-137.4",
+        "h-831.2",
+        "v566.4"
+      ]
+    ],
+    [
+      "k6:1.l",
+      "esp:16",
+      "green",
+      [
+        "v-195.2",
+        "h-902.4",
+        "v518.4"
+      ]
+    ],
+    [
+      "k6:2.l",
+      "esp:GND.1",
+      "black",
+      [
+        "v-147",
+        "h-931.2",
+        "v576"
+      ]
+    ],
+    [
+      "enc:CLK",
+      "esp:17",
+      "cyan",
+      [
+        "h38.4",
+        "v144",
+        "h-912",
+        "v124.8"
+      ]
+    ],
+    [
+      "enc:DT",
+      "esp:18",
+      "violet",
+      [
+        "h28.8",
+        "v124.9",
+        "h-912",
+        "v144"
+      ]
+    ],
+    [
+      "enc:SW",
+      "esp:21",
+      "yellow",
+      [
+        "h19.2",
+        "v105.7",
+        "v220.8"
+      ]
+    ],
+    [
+      "enc:VCC",
+      "esp:3V3.1",
+      "red",
+      [
+        "h9.6",
+        "v86.8",
+        "h-758.35"
+      ]
+    ],
+    [
+      "enc:GND",
+      "esp:GND.1",
+      "black",
+      [
+        "v68",
+        "h-864",
+        "v278.4"
+      ]
+    ],
+    [
+      "rgb:R",
+      "esp:38",
+      "red",
+      []
+    ],
+    [
+      "rgb:G",
+      "esp:39",
+      "green",
+      []
+    ],
+    [
+      "rgb:B",
+      "esp:40",
+      "blue",
+      [
+        "h1.6",
+        "v19.2",
+        "v153.6"
+      ]
+    ],
+    [
+      "rgb:COM",
+      "esp:GND.1",
+      "black",
+      [
+        "h-556.7",
+        "v297.2"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
