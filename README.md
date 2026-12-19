@@ -1,6 +1,6 @@
 # Projeto Deck
 
-Display de mesa com **ESP32-S3** e tela touch de 2,8": relógio, clima, status do PC (CPU, GPU, RAM, temperaturas), atalhos tipo **Stream Deck** com teclas físicas configuráveis, knob de volume e tela de descanso com GIF. Visual minimalista, sem LEDs, com ícones em alto-relevo nas teclas.
+Display de mesa com **ESP32-S3** e tela de 2,4": relógio, clima, status do PC (CPU, GPU, RAM, temperaturas), atalhos tipo **Stream Deck** com teclas físicas configuráveis, knob de volume e tela de descanso com GIF. Visual minimalista, sem LEDs, com ícones em alto-relevo nas teclas.
 
 O projeto começou reaproveitando as baterias de pods descartáveis (células 17350) e virou uma estação de controle pra mesa do escritório.
 
@@ -81,7 +81,7 @@ Projeto Deck/
 
 O outro pino das teclas, o GND do encoder e o COM do LED vão no **GND**. Os VCCs vão no **3V3**.
 
-Na placa real (ESP32-S3 2,8" touch, tela ILI9341 via SPI, a mesma da simulação), a tela já vem ligada na própria placa. As teclas e o encoder entram por um **MCP23017** no conector I2C.
+No hardware real, a tela é um módulo **2,4" ST7789 via SPI** (mesma resolução 240×320 da simulação) ligado direto no **ESP32-S3 DevKit**. Os botões e o encoder também vão direto nos GPIOs do ESP32-S3, sem expansor. A navegação entre telas é pelo knob (a tela não tem touch).
 
 ---
 
@@ -103,11 +103,12 @@ python agent.py
 
 | Item | Uso |
 |---|---|
-| ESP32-S3 2,8" touch ES3C28P (N16R8, 240×320, ILI9341) | Placa principal: tela, Wi-Fi, carregador de bateria |
-| 3× bateria 17350 (de pods reaproveitados) | ~2550 mAh em paralelo, com proteção DW01 |
+| ESP32-S3 DevKit N16R8 (16 MB flash + 8 MB PSRAM, 2× USB-C) | Cérebro: Wi-Fi, USB nativo (teclado HID + serial), GPIOs dos botões |
+| Display 2,4" TFT ST7789 SPI (240×320, sem touch) | Tela principal |
+| Módulo TP4056 USB-C com proteção (DW01) | Carga e proteção das baterias |
+| 3× bateria 17350 (de pods reaproveitados) | ~2550 mAh em paralelo |
 | 4× microswitch Omron D2FC (de mouses) | Teclas de atalho do perfil (1–4) |
 | 5× tact switch (de mouses) | Barra de mute, mídia ⏮ ⏭, modo e bloquear |
-| MCP23017 | Expansor I2C para as teclas, o knob e os botões laterais |
 | Encoder + knob (de um rádio de carro reaproveitado) | Volume e mute |
 | Microswitches (de mouses reaproveitados) | Botões laterais: mute do mic, modo, reset |
 
@@ -115,7 +116,7 @@ python agent.py
 
 ```
         ┌──────────────┐
-        │   TELA 2,8"  │
+        │   TELA 2,4"  │
         └──────────────┘
  [⏮ ][⏭ ]   ( KNOB )   [   🎤 MUTE   ]
  [MOD][🔒]               [ 1 ][ 2 ]
@@ -137,7 +138,7 @@ Boa parte do hardware veio de eletrônicos que iam pro lixo:
 - [x] Protótipo no Wokwi: relógio, clima, PC simulado, teclas, encoder, LED, GIF
 - [x] Código separado em módulos
 - [x] Agente do PC (CPU, GPU, RAM, temperaturas)
-- [ ] **Fase 1:** placa real (tela ILI9341 + touch FT6336), bateria
+- [ ] **Fase 1:** hardware real: ESP32-S3 DevKit + tela ST7789, botões e encoder direto nos GPIOs, bateria com TP4056
 - [ ] **Fase 2:** agente do PC rodando na inicialização, troca automática de modo
 - [ ] **Fase 3:** **Deck Studio**: programa no PC (agente Python + interface web local) pra configurar cada tecla e o knob por perfil, troca automática de perfil pelo programa aberto, gerador de binds do CS2 (teclas F13–F24 + autoexec.cfg), modo de fábrica via USB HID quando o agente não está rodando, música tocando agora
 - [ ] **Fase 4:** GIFs pelo microSD, alertas sonoros, próxima reunião (Google Calendar)
